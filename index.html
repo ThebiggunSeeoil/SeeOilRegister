@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <title>ลงทะเบียนใช้งาน | Smart Fuel Realtime</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f5f7fb; --surface:#ffffff; --text:#111827; --muted:#6b7280;
+      --primary:#2563eb; --primary-dark:#1d4ed8; --border:#e5e7eb; --focus:rgba(37,99,235,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:'Sarabun',system-ui,-apple-system,Segoe UI,Roboto,Arial; background:var(--bg); color:var(--text);}    
+    .container{max-width:720px; margin:0 auto; padding:24px 16px}
+    .card{background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:0 8px 30px rgba(17,24,39,.06); padding:22px;}
+
+    h2{margin:0 0 6px; text-align:center; color:var(--primary)}
+    .desc{text-align:center; color:var(--muted); font-size:14px; margin:0 0 18px}
+
+    form{display:flex; flex-direction:column; gap:14px; margin:0}
+    .field{display:flex; flex-direction:column; gap:6px}
+
+    label{font-size:15px; color:#374151; font-weight:600}
+
+    input, select, textarea{
+      display:block; width:100%;
+      padding:12px; font-size:15px; line-height:1.4; color:var(--text);
+      background:#f9fafb; border:1px solid #d1d5db; border-radius:12px;
+      outline: none; transition: box-shadow .15s, border-color .15s;
+    }
+    input:focus, select:focus, textarea:focus{border-color:var(--primary); box-shadow:0 0 0 3px var(--focus)}
+    textarea{min-height:110px; resize:vertical}
+
+    select{appearance:none; -webkit-appearance:none; background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6 8l4 4 4-4" stroke="%236b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'); background-repeat:no-repeat; background-position:right 12px center; background-size:20px}
+
+    .consent-grid{display:grid; grid-template-columns:24px 1fr; gap:10px; align-items:start;}
+    .consent-grid input[type="checkbox"]{width:20px; height:20px; margin:2px 0 0}
+    .consent-text{font-size:14px; color:#374151}
+
+    .btn{margin-top:4px; width:100%; padding:14px; font-size:16px; font-weight:700; color:#fff; background:var(--primary); border:0; border-radius:12px; box-shadow:0 6px 18px rgba(37,99,235,.25);}
+    .btn:hover{background:var(--primary-dark)}
+    .btn:active{transform:translateY(1px)}
+
+    footer{ text-align:center; margin-top:18px; color:var(--muted); font-size:12px }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>ลงทะเบียนใช้งานระบบรายงานการเคลื่อนไหวในถังน้ำมัน (Realtime)</h2>
+      <p class="desc">กรุณากรอกข้อมูลสำหรับเชื่อมต่อระบบตรวจวัดถังน้ำมันแบบ Realtime</p>
+
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="station">ชื่อสถานีบริการ / บริษัท *</label>
+          <input id="station" name="station" placeholder="เช่น ปั๊ม SEE-OIL สาขา A" required>
+        </div>
+
+        <div class="field">
+          <label for="meter_model">รุ่นของเครื่องวัดน้ำมัน *</label>
+          <select id="meter_model" name="meter_model" required>
+            <option value="" selected>-- เลือกรุ่น --</option>
+            <option value="tokico">VeederRoot</option>
+            <option value="tatsuno">EVO</option>
+            <option value="gilbarco">Sibvllo</option>
+            <option value="other">อื่น ๆ (ระบุในหมายเหตุ)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tank_count">จำนวนถังน้ำมัน *</label>
+          <input id="tank_count" name="tank_count" type="number" inputmode="numeric" min="1" max="50" placeholder="เช่น 6" required>
+        </div>
+
+        <div class="field">
+          <label for="address">ที่อยู่ของสถานีบริการ *</label>
+          <textarea id="address" name="address" placeholder="เลขที่, หมู่, ถนน, ตำบล/แขวง, อำเภอ/เขต, จังหวัด, รหัสไปรษณีย์" required></textarea>
+        </div>
+
+        <div class="field">
+          <label style="display:flex; justify-content:space-between; align-items:center">
+            <span>ช่องทางติดต่อกลับ *</span>
+            <span style="font-size:12px; color:#6b7280">(กรอกอย่างน้อย 1 ช่อง)</span>
+          </label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="เบอร์โทร เช่น 0912345678">
+          <input id="lineid" name="lineid" placeholder="LINE ID เช่น @yourline" style="margin-top:10px">
+        </div>
+
+        <div class="field">
+          <label for="notes">หมายเหตุ/รายละเอียดเพิ่มเติม</label>
+          <textarea id="notes" name="notes" placeholder="เช่น ใช้ RS232 หรือ TCP/IP, รุ่นจริงของเครื่องวัด, เวลาที่สะดวกให้ติดต่อ"></textarea>
+        </div>
+
+        <div class="consent-grid">
+          <input id="consent" type="checkbox" required>
+          <label class="consent-text" for="consent">ยินยอมให้เก็บข้อมูลเพื่อการติดต่อกลับและดำเนินการติดตั้ง/ทดสอบระบบ</label>
+        </div>
+
+        <button class="btn" type="submit">ส่งคำขอใช้งาน</button>
+      </form>
+    </div>
+
+    <footer>© 2025 | บริษัท ซีออยล์ แอนด์ เอนเนอร์จี จำกัด</footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    function validPhone(v){return /^(0\d{8,9}|\+\d{9,15})$/.test((v||'').trim());}
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+      const phone = document.getElementById('phone').value.trim();
+      const lineid = document.getElementById('lineid').value.trim();
+      if(!phone && !lineid){
+        alert('กรุณากรอก เบอร์โทร หรือ LINE ID อย่างน้อย 1 ช่อง');
+        return;
+      }
+      if(phone && !validPhone(phone)){
+        alert('รูปแบบเบอร์โทรไม่ถูกต้อง');
+        return;
+      }
+      const payload = {
+        station: document.getElementById('station').value.trim(),
+        meter_model: document.getElementById('meter_model').value,
+        tank_count: parseInt(document.getElementById('tank_count').value,10),
+        address: document.getElementById('address').value.trim(),
+        phone: phone || null,
+        lineid: lineid || null,
+        notes: document.getElementById('notes').value.trim(),
+        product: 'fuel-realtime'
+      };
+      console.log('submit payload →', payload);
+      alert('ส่งข้อมูลเรียบร้อย ขอบคุณครับ');
+      // fetch('/api/fuel-registration/', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)})
+    });
+  </script>
+</body>
+</html>
